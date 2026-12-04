@@ -2,13 +2,15 @@ name: cargohub
 
 on:
   push:
-    branches: [main]
+    branches: [development, main]
     paths:
       - "CargoHub/**"
       - ".github/workflows/cargohub.yml"
   pull_request:
+    branches: [development, main]
     paths:
       - "CargoHub/**"
+      - ".github/workflows/cargohub.yml"
   workflow_dispatch:
 
 jobs:
@@ -26,6 +28,9 @@ jobs:
 
       - name: Restore
         run: dotnet restore
+      
+      - name: Check vulnerabilities
+        run: bash scripts/check-vulnerabilities.sh
 
       - name: Build
         run: dotnet build --no-restore -c Release
@@ -42,7 +47,7 @@ jobs:
 
   deploy:
     needs: build-test
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: self-hosted
     environment: production
     defaults:
