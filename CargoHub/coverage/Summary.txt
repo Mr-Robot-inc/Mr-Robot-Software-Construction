@@ -1,0 +1,130 @@
+Summary
+  Generated on: 26-11-2026 - 14:12:45
+  Coverage date: 26-11-2026 - 14:11:10
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 108
+  Files: 98
+  Line coverage: 81.9%
+  Covered lines: 8391
+  Uncovered lines: 1844
+  Coverable lines: 10235
+  Total lines: 12924
+  Branch coverage: 16% (78 of 486)
+  Covered branches: 78
+  Total branches: 486
+  Method coverage: 44.4% (337 of 758)
+  Full method coverage: 44.1% (335 of 758)
+  Covered methods: 337
+  Fully covered methods: 335
+  Total methods: 758
+
+CargoHub.Api                                           81.9%
+  BaseEntity                                            100%
+  CargoHub.Api.Controllers.ClientsController           95.2%
+  CargoHub.Api.Controllers.InventoriesController       78.2%
+  CargoHub.Api.Controllers.ItemGroupsController           0%
+  CargoHub.Api.Controllers.ItemLinesController            0%
+  CargoHub.Api.Controllers.ItemsController                0%
+  CargoHub.Api.Controllers.ItemTypesController            0%
+  CargoHub.Api.Controllers.LocationsController            0%
+  CargoHub.Api.Controllers.OrdersController               0%
+  CargoHub.Api.Controllers.ShipmentsController            0%
+  CargoHub.Api.Controllers.SuppliersController         88.5%
+  CargoHub.Api.Controllers.TransferItemsController        0%
+  CargoHub.Api.Controllers.TransfersController            0%
+  CargoHub.Api.Controllers.WarehousesController        95.2%
+  CargoHub.Api.Data.AppDbContext                       87.6%
+  CargoHub.Api.Dtos.ClientDto                           100%
+  CargoHub.Api.Dtos.CreateClientDto                     100%
+  CargoHub.Api.Dtos.CreateInventoryDto                  100%
+  CargoHub.Api.Dtos.CreateItemDto                         0%
+  CargoHub.Api.Dtos.CreateItemGroupDto                    0%
+  CargoHub.Api.Dtos.CreateItemLineDto                     0%
+  CargoHub.Api.Dtos.CreateItemTypeDto                     0%
+  CargoHub.Api.Dtos.CreateLocationDto                     0%
+  CargoHub.Api.Dtos.CreateOrderDto                        0%
+  CargoHub.Api.Dtos.CreateShipmentDto                     0%
+  CargoHub.Api.Dtos.CreateSupplierDto                   100%
+  CargoHub.Api.Dtos.CreateTransferDto                   100%
+  CargoHub.Api.Dtos.CreateTransferItemDto               100%
+  CargoHub.Api.Dtos.CreateWarehouseDto                  100%
+  CargoHub.Api.Dtos.InventoryDto                        100%
+  CargoHub.Api.Dtos.ItemDto                               0%
+  CargoHub.Api.Dtos.ItemGroupDto                          0%
+  CargoHub.Api.Dtos.ItemLineDto                           0%
+  CargoHub.Api.Dtos.ItemTypeDto                           0%
+  CargoHub.Api.Dtos.LocationDto                           0%
+  CargoHub.Api.Dtos.OrderDto                              0%
+  CargoHub.Api.Dtos.OrderItemDto                          0%
+  CargoHub.Api.Dtos.ShipmentDto                           0%
+  CargoHub.Api.Dtos.ShipmentItemDto                       0%
+  CargoHub.Api.Dtos.SupplierDto                         100%
+  CargoHub.Api.Dtos.TransferDto                         100%
+  CargoHub.Api.Dtos.TransferItemDto                     100%
+  CargoHub.Api.Dtos.UpdateClientDto                     100%
+  CargoHub.Api.Dtos.UpdatedLocationDto                    0%
+  CargoHub.Api.Dtos.UpdatedWarehouseDto                 100%
+  CargoHub.Api.Dtos.UpdateInventoryDto                 62.5%
+  CargoHub.Api.Dtos.UpdateItemDto                         0%
+  CargoHub.Api.Dtos.UpdateItemGroupDto                    0%
+  CargoHub.Api.Dtos.UpdateItemLineDto                     0%
+  CargoHub.Api.Dtos.UpdateItemTypeDto                     0%
+  CargoHub.Api.Dtos.UpdateOrderDto                        0%
+  CargoHub.Api.Dtos.UpdateShipmentDto                     0%
+  CargoHub.Api.Dtos.UpdateSupplierDto                   100%
+  CargoHub.Api.Dtos.UpdateTransferDto                   100%
+  CargoHub.Api.Dtos.UpdateTransferItemDto               100%
+  CargoHub.Api.Dtos.WarehouseDto                        100%
+  CargoHub.Api.Migrations.AddBaseEntity                99.6%
+  CargoHub.Api.Migrations.AddInventoryForeignKeys      92.7%
+  CargoHub.Api.Migrations.AddOrderForeignKeys          95.2%
+  CargoHub.Api.Migrations.AddOrderItems                98.7%
+  CargoHub.Api.Migrations.AddShipmentForeignKeys       98.8%
+  CargoHub.Api.Migrations.AddTransferItemForeignKeys   98.2%
+  CargoHub.Api.Migrations.AddTransfers                 92.9%
+  CargoHub.Api.Migrations.AppDbContextModelSnapshot     100%
+  CargoHub.Api.Migrations.Changes                      99.4%
+  CargoHub.Api.Migrations.CreateItemTypeLineGroup      96.1%
+  CargoHub.Api.Migrations.CreateLocations              97.9%
+  CargoHub.Api.Migrations.CreateSuppliers              98.1%
+  CargoHub.Api.Migrations.CreateWarehouse              97.2%
+  CargoHub.Api.Migrations.InitialCreate                95.4%
+  CargoHub.Api.Migrations.InventoryModelChanges        88.8%
+  CargoHub.Api.Migrations.OrderInitialize              99.1%
+  CargoHub.Api.Migrations.ShipmentInitialize           97.5%
+  CargoHub.Api.Migrations.Updateaaaa                   98.6%
+  CargoHub.Api.Models.Client                            100%
+  CargoHub.Api.Models.Inventory                        71.4%
+  CargoHub.Api.Models.Item                              100%
+  CargoHub.Api.Models.ItemGroup                         100%
+  CargoHub.Api.Models.ItemLine                          100%
+  CargoHub.Api.Models.ItemType                          100%
+  CargoHub.Api.Models.Location                          100%
+  CargoHub.Api.Models.Order                               0%
+  CargoHub.Api.Models.OrderItem                           0%
+  CargoHub.Api.Models.Shipment                            0%
+  CargoHub.Api.Models.ShipmentItem                        0%
+  CargoHub.Api.Models.Supplier                          100%
+  CargoHub.Api.Models.Transfer                          100%
+  CargoHub.Api.Models.TransferItem                      100%
+  CargoHub.Api.Models.Warehouse                         100%
+  CargoHub.Api.Repositories.IRepository<T>              100%
+  CargoHub.Api.Repositories.Repository<T>              81.8%
+  CargoHub.Api.Services.ClientService                  93.9%
+  CargoHub.Api.Services.InventoryService               84.6%
+  CargoHub.Api.Services.ItemGroupService                  0%
+  CargoHub.Api.Services.ItemLineService                   0%
+  CargoHub.Api.Services.ItemService                       0%
+  CargoHub.Api.Services.ItemTypeService                   0%
+  CargoHub.Api.Services.LocationsService                  0%
+  CargoHub.Api.Services.OrderService                      0%
+  CargoHub.Api.Services.ShipmentService                   0%
+  CargoHub.Api.Services.SupplierService                92.6%
+  CargoHub.Api.Services.TransferItemService            95.7%
+  CargoHub.Api.Services.TransferService                 100%
+  CargoHub.Api.Services.WarehouseService               94.4%
+  CargoHub.Api.WeatherForecast                            0%
+  Microsoft.AspNetCore.OpenApi.Generated                  1%
+  Program                                               100%
+  System.Runtime.CompilerServices                         0%
