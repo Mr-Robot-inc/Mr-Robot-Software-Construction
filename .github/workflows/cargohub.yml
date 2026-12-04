@@ -28,6 +28,9 @@ jobs:
 
       - name: Restore
         run: dotnet restore
+      
+      - name: Check vulnerabilities
+        run: bash scripts/check-vulnerabilities.sh
 
       - name: Build
         run: dotnet build --no-restore -c Release
