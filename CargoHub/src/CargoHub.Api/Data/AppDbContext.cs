@@ -6,9 +6,20 @@ namespace CargoHub.Api.Data;
 public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    //Automatic time changes
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        var now = DateTime.UtcNow;
+        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+        {
+            if (entry.State == EntityState.Added)
+                entry.Entity.CreatedAt = now;
+            if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
+                entry.Entity.UpdatedAt = now;
+        }
+        return base.SaveChangesAsync(cancellationToken);
+    }
 
-
-    public DbSet<Supplier> Suppliers => Set<Supplier>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -42,6 +53,78 @@ public class AppDbContext : DbContext
             .WithMany(i => i.ShipmentItems)
             .HasForeignKey(si => si.ItemId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Item>()
+            .HasOne(i => i.ItemGroup)                  
+            .WithMany(g => g.Items)                    
+            .HasForeignKey(i => i.ItemGroupId)         
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Item>()
+            .HasOne(i => i.ItemLine)                  
+            .WithMany(l => l.Items)                    
+            .HasForeignKey(i => i.ItemLineId)         
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Item>()
+            .HasOne(i => i.ItemType)                  
+            .WithMany(t => t.Items)                    
+            .HasForeignKey(i => i.ItemTypeId)         
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Shipment>()
+            .HasOne<Order>()
+            .WithMany()
+            .HasForeignKey(s => s.OrderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Order>()
+            .HasOne<Client>()
+            .WithMany()
+            .HasForeignKey(o => o.ClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Order>()
+            .HasOne<Client>()
+            .WithMany()
+            .HasForeignKey(o => o.ShipToClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Order>()
+            .HasOne<Client>()
+            .WithMany()
+            .HasForeignKey(o => o.BillToClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Order>()
+            .HasOne<Warehouse>()
+            .WithMany()
+            .HasForeignKey(o => o.WarehouseId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<OrderItem>()
+            .HasOne<Order>()
+            .WithMany()
+            .HasForeignKey(oi => oi.OrderId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<OrderItem>()
+            .HasOne<Item>()
+            .WithMany()
+            .HasForeignKey(oi => oi.ItemId)
+            .OnDelete(DeleteBehavior.Restrict);
+        
+        modelBuilder.Entity<TransferItem>()
+            .HasOne<Transfer>()
+            .WithMany()
+            .HasForeignKey(ti => ti.TransferId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<TransferItem>()
+            .HasOne<Item>()
+            .WithMany()
+            .HasForeignKey(ti => ti.ItemId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
     
     public DbSet<Item> Items => Set<Item>();
@@ -52,7 +135,12 @@ public class AppDbContext : DbContext
     public DbSet<Location> Locations => Set<Location>();
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+    public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<ShipmentItem> ShipmentItems => Set<ShipmentItem>();
+    public DbSet<ItemType> ItemTypes => Set<ItemType>();
+    public DbSet<ItemLine> ItemLines => Set<ItemLine>();
+    public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
     public DbSet<ShipmentItem> ShipmentItems => Set<ShipmentItem>();
 }

@@ -2,6 +2,7 @@
 using CargoHub.Api.Data;
 using CargoHub.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace CargoHub.Api.Repositories;
 
@@ -21,10 +22,10 @@ public class Repository<T> : IRepository<T>
     }
 
     public async Task<T?> GetByIdAsync(int id)
-    {
-        return await _context.Set<T>()
-            .FirstOrDefaultAsync(e => e.Id == id);
-    }
+        => await _context.Set<T>().FirstOrDefaultAsync(e => e.Id == id);
+    
+    public async Task<List<T>> FindAsync(Expression<Func<T, bool>> predicate)
+        => await _context.Set<T>().Where(predicate).ToListAsync();
 
     public async Task<List<T>> GetAllWithDetailsAsync(
         params string[] includes)

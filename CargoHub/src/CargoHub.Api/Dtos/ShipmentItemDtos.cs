@@ -1,4 +1,4 @@
-﻿using CargoHub.Api.Models;
+using CargoHub.Api.Models;
 
 namespace CargoHub.Api.Dtos
 {

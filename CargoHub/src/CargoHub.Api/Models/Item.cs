@@ -1,7 +1,6 @@
 namespace CargoHub.Api.Models;
-public class Item : IEntity
+public class Item : BaseEntity
 {
-    public int Id { get; set; }
     public string Code  { get; set; }
     public string Description { get; set; }
     public string BarCode { get; set; }
@@ -17,10 +16,14 @@ public class Item : IEntity
     public int OrderMultiple { get; set; }
     public int SupplierId { get; set; }
     public string SupplierSku { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime UpdatedAt { get; set; }
+
     public List<Inventory> Inventories { get; set; } = new();
 
 
     public ICollection<ShipmentItem> ShipmentItems { get; set; } = new List<ShipmentItem>();
+
+    // used for foreign keys
+    public ItemGroup ItemGroup { get; set; }
+    public ItemType ItemType { get; set; }
+    public ItemLine ItemLine { get; set; }
 }

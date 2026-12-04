@@ -1,9 +1,8 @@
-﻿namespace CargoHub.Api.Models;
+namespace CargoHub.Api.Models;
 
-public class Shipment : IEntity
+public class Shipment : BaseEntity
 {
-    public int Id { get; set; }
-    public string Reference { get; set; }
+    public string Reference { get; set; } = string.Empty;
     public int OrderId { get; set; }
     public DateTime ShipmentDate { get; set; }
     public string ShipmentType { get; set; }
