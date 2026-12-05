@@ -1,0 +1,106 @@
+
+@baseUrl = http://localhost:8080
+
+### Alles ophalen
+GET {{baseUrl}}/api/shipments
+
+### Eén shipment ophalen
+GET {{baseUrl}}/api/shipments/1
+
+### Shipment aanmaken
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-001",
+  "orderId": 1,
+  "shipmentDate": "2026-12-05T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Pending",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Shipment updaten
+PUT {{baseUrl}}/api/shipments/1
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-001",
+  "orderId": 1,
+  "shipmentDate": "2026-12-06T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Shipped",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Bestaat niet -> verwacht 404
+GET {{baseUrl}}/api/shipments/999
+
+### Bestaat niet -> verwacht 404
+PUT {{baseUrl}}/api/shipments/999
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-999",
+  "orderId": 1,
+  "shipmentDate": "2026-12-06T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Pending",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Shipment verwijderen
+DELETE {{baseUrl}}/api/shipments/1
+
+
+### =====================================
+### SHIPMENT ITEMS
+### =====================================
+
+### Alles ophalen
+GET {{baseUrl}}/api/shipmentitems
+
+### Eén shipment item ophalen
+GET {{baseUrl}}/api/shipmentitems/1
+
+### Shipment item aanmaken
+POST {{baseUrl}}/api/shipmentitems
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 25
+}
+
+### Shipment item updaten
+PUT {{baseUrl}}/api/shipmentitems/1
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 50
+}
+
+### Bestaat niet -> verwacht 404
+GET {{baseUrl}}/api/shipmentitems/999
+
+### Bestaat niet -> verwacht 404
+PUT {{baseUrl}}/api/shipmentitems/999
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 10
+}
+
+### Shipment item verwijderen
+DELETE {{baseUrl}}/api/shipmentitems/1

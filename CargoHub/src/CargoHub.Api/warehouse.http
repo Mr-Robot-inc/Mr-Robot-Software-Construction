@@ -1,0 +1,65 @@
+
+@baseUrl = http://localhost:8080
+
+### Alles ophalen
+GET {{baseUrl}}/api/warehouses
+
+### Eén warehouse ophalen
+GET {{baseUrl}}/api/warehouses/1
+
+### Warehouse aanmaken
+POST {{baseUrl}}/api/warehouses
+Content-Type: application/json
+
+{
+  "code": "WH-001",
+  "name": "Rotterdam Distribution Center",
+  "address": "Havenstraat 10",
+  "city": "Rotterdam",
+  "zipCode": "3011 AA",
+  "province": "Zuid-Holland",
+  "country": "Netherlands",
+  "contactName": "Jan de Vries",
+  "contactPhone": "+31612345678",
+  "contactEmail": "jan@example.com"
+}
+
+### Warehouse updaten
+PUT {{baseUrl}}/api/warehouses/1
+Content-Type: application/json
+
+{
+  "code": "WH-001",
+  "name": "Rotterdam Main Warehouse",
+  "address": "Havenstraat 20",
+  "city": "Rotterdam",
+  "zipCode": "3011 AB",
+  "province": "Zuid-Holland",
+  "country": "Netherlands",
+  "contactName": "Jan de Vries",
+  "contactPhone": "+31612345678",
+  "contactEmail": "jan@example.com"
+}
+
+### Bestaat niet -> verwacht 404
+GET {{baseUrl}}/api/warehouses/999
+
+### Bestaat niet -> verwacht 404
+PUT {{baseUrl}}/api/warehouses/999
+Content-Type: application/json
+
+{
+  "code": "WH-999",
+  "name": "Unknown Warehouse",
+  "address": "Unknown Street 1",
+  "city": "Rotterdam",
+  "zipCode": "3011 AA",
+  "province": "Zuid-Holland",
+  "country": "Netherlands",
+  "contactName": "Test Contact",
+  "contactPhone": "0612345678",
+  "contactEmail": "test@example.com"
+}
+
+### Warehouse verwijderen
+DELETE {{baseUrl}}/api/warehouses/1

@@ -115,12 +115,13 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Restrict);
         //shipment item relationships
         modelBuilder.Entity<ShipmentItem>()
-            .HasOne<Shipment>()
+            .HasOne(si => si.Shipment)
             .WithMany(s => s.ShipmentItems)
             .HasForeignKey(si => si.ShipmentId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<ShipmentItem>()
-            .HasOne<Item>()
+            .HasOne(si => si.Item)
             .WithMany(i => i.ShipmentItems)
             .HasForeignKey(si => si.ItemId)
             .OnDelete(DeleteBehavior.Restrict);

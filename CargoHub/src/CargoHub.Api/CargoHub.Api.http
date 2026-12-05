@@ -14,14 +14,14 @@ POST {{baseUrl}}/api/clients
 Content-Type: application/json
 
 {
-  "name": "Frank Herbert","
+  "name": "Frank Herbert",
   "address": "Frank Herbert",
   "city": "Frank Herbert",
   "zipCode": "Frank Herbert",
   "province": "Frank Herbert",
   "country": "Frank Herbert",
   "contactName": "Frank Herbert",
-  "contactEmail": "Frank herbert",
+  "contactEmail": "Frank_herbert@example.com",
   "contactPhone": "123412321"
 }
 
