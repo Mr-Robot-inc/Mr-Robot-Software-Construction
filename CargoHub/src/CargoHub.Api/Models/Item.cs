@@ -18,6 +18,7 @@ public class Item : BaseEntity
     public string SupplierSku { get; set; }
 
     public List<Inventory> Inventories { get; set; } = new();
+    public List<ShipmentItem> ShipmentItems { get; set; } = new();
 
     // used for foreign keys
     public ItemGroup ItemGroup { get; set; }
