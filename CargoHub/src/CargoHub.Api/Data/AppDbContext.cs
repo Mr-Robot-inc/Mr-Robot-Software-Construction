@@ -142,5 +142,5 @@ public class AppDbContext : DbContext
     public DbSet<ItemType> ItemTypes => Set<ItemType>();
     public DbSet<ItemLine> ItemLines => Set<ItemLine>();
     public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
-    public DbSet<ShipmentItem> ShipmentItems => Set<ShipmentItem>();
+
 }

@@ -1,4 +1,3 @@
-
 using CargoHub.Api.Models;
 using System.Linq.Expressions;
 
@@ -14,13 +13,6 @@ public interface IRepository<T> where T : class, IEntity
         var matches = predicate.Compile();
         return all.Where(matches).ToList();
     }
-
-    Task<List<T>> GetAllWithDetailsAsync(
-        params string[] includes);
-
-    Task<T?> GetByIdWithDetailsAsync(
-        int id,
-        params string[] includes);
 
     void Add(T entity);
     void Update(T entity);
