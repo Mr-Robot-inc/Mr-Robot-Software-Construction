@@ -71,7 +71,7 @@ public class ShipmentsController : ControllerBase
     }
 
     [HttpPut("{id:int}/items")]
-    public async Task<ActionResult> UpdateShipmentItemsInShipment(int id, List<ShipmentItemDto> shipmentItems)
+    public async Task<ActionResult> UpdateShipmentItemsInShipment(int id, List<UpdateShipmentItemDto> shipmentItems)
     {
         try
         {

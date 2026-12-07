@@ -30,6 +30,7 @@ builder.Services.AddScoped<IItemLineService, ItemLineService>();
 builder.Services.AddScoped<IItemGroupService, ItemGroupService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ITransferItemService, TransferItemService>();
+builder.Services.AddScoped<IShipmentItemService, ShipmentItemService>();
 
 
 var app = builder.Build();

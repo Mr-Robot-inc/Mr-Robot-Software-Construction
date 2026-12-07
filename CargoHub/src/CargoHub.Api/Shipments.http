@@ -59,41 +59,25 @@ Content-Type: application/json
 DELETE {{baseUrl}}/api/shipments/1
 
 
-### =====================================
-### SHIPMENT ITEMS
-### =====================================
+################################################
+# SHIPMENT ITEMS
+################################################
+@shipmentItemId = 1
 
-### Alles ophalen
-GET {{baseUrl}}/api/shipmentitems
+### Get all shipment items
+GET {{baseUrl}}/api/ShipmentItem
+Accept: application/json
 
-### Eén shipment item ophalen
-GET {{baseUrl}}/api/shipmentitems/1
+###
 
-### Shipment item aanmaken
-POST {{baseUrl}}/api/shipmentitems
-Content-Type: application/json
+### Get shipment item by ID
+GET {{baseUrl}}/api/ShipmentItem/2
+Accept: application/json
 
-{
-  "shipmentId": 1,
-  "itemId": 1,
-  "amount": 25
-}
+###
 
-### Shipment item updaten
-PUT {{baseUrl}}/api/shipmentitems/1
-Content-Type: application/json
-
-{
-  "shipmentId": 1,
-  "itemId": 1,
-  "amount": 50
-}
-
-### Bestaat niet -> verwacht 404
-GET {{baseUrl}}/api/shipmentitems/999
-
-### Bestaat niet -> verwacht 404
-PUT {{baseUrl}}/api/shipmentitems/999
+### Create shipment item
+POST {{baseUrl}}/api/ShipmentItem
 Content-Type: application/json
 
 {
@@ -102,5 +86,21 @@ Content-Type: application/json
   "amount": 10
 }
 
-### Shipment item verwijderen
-DELETE {{baseUrl}}/api/shipmentitems/1
+###
+
+### Update shipment item
+PUT {{baseUrl}}/api/ShipmentItem/{{shipmentItemId}}
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 20
+}
+
+###
+
+### Delete shipment item
+DELETE {{baseUrl}}/api/ShipmentItem/{{shipmentItemId}}
+Accept: application/json
+

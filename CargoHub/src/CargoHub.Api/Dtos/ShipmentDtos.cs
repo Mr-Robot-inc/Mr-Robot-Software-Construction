@@ -56,3 +56,16 @@ public record UpdateShipmentDto
     [Required]
     public string PaymentType { get; init; } = string.Empty;
 }
+
+public record ShipmentShipmentItemDto
+{
+    public int Id { get; init; }
+    public string Reference { get; init; } = string.Empty;
+    public DateTime ShipmentDate { get; init; }
+    public string ShipmentType { get; init; } = string.Empty;
+    public string ShipmentStatus { get; init; } = string.Empty;
+    public string CarrierName { get; init; } = string.Empty;
+    public string ShippingMethod { get; init; } = string.Empty;
+    public string PaymentType { get; init; } = string.Empty;
+
+}

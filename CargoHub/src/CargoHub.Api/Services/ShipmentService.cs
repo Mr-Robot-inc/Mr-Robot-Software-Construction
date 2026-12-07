@@ -88,7 +88,7 @@ public class ShipmentService : IShipmentService
         return ToDto(shipment);
     }
 
-    public async Task UpdateShipmentItemsInShipmentAsync(int id, List<ShipmentItemDto> shipmentItems)
+    public async Task UpdateShipmentItemsInShipmentAsync(int id, List<UpdateShipmentItemDto> shipmentItems)
     {
         var shipment = await _shipments.GetByIdAsync(id);
 
@@ -160,8 +160,37 @@ public class ShipmentService : IShipmentService
         return new ShipmentItemDto
         {
             Id = shipmentItem.Id,
-            ShipmentId = shipmentItem.ShipmentId,
-            ItemId = shipmentItem.ItemId,
+            Shipment = new ShipmentShipmentItemDto
+            {
+                Id = shipmentItem.Shipment.Id,
+                Reference = shipmentItem.Shipment.Reference,
+                ShipmentDate = shipmentItem.Shipment.ShipmentDate,
+                ShipmentType = shipmentItem.Shipment.ShipmentType,
+                ShipmentStatus = shipmentItem.Shipment.ShipmentStatus,
+                CarrierName = shipmentItem.Shipment.CarrierName,
+                ShippingMethod = shipmentItem.Shipment.ShippingMethod,
+                PaymentType = shipmentItem.Shipment.PaymentType
+            },
+            Item = new ItemShipmentItemDto
+            {
+                Code = shipmentItem.Item.Code,
+                Description = shipmentItem.Item.Description,
+                BarCode = shipmentItem.Item.BarCode,
+                ModeNumber = shipmentItem.Item.ModeNumber,
+                CommodityCode = shipmentItem.Item.CommodityCode,
+                UnitWeight = shipmentItem.Item.UnitWeight,
+                ItemLineId = shipmentItem.Item.ItemLineId,
+                ItemGroupId = shipmentItem.Item.ItemGroupId,
+                ItemTypeId = shipmentItem.Item.ItemTypeId,
+                MinPurchaseQty = shipmentItem.Item.MinPurchaseQty,
+                CaseSize = shipmentItem.Item.CaseSize,
+                PackagingType = shipmentItem.Item.PackagingType,
+                OrderMultiple = shipmentItem.Item.OrderMultiple,
+                SupplierId = shipmentItem.Item.SupplierId,
+                SupplierSku = shipmentItem.Item.SupplierSku,
+                CreatedAt = shipmentItem.Item.CreatedAt,
+                UpdatedAt = shipmentItem.Item.UpdatedAt
+            },
             Amount = shipmentItem.Amount
         };
     }
