@@ -1,11 +1,17 @@
 using CargoHub.Api.Models;
+using CargoHub.Api.Data.Converters;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 
 namespace CargoHub.Api.Data;
 
 public class AppDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    private readonly IDataProtector _protector;
+    public AppDbContext(DbContextOptions<AppDbContext> options, IDataProtectionProvider provider) : base(options)
+    {
+        _protector = provider.CreateProtector("CargoHub.PersonalData");
+    }
     //Automatic time changes
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
@@ -23,6 +29,28 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        var encrypted = new EncryptedStringConverter(_protector);
+
+        modelBuilder.Entity<Client>(c =>
+        {
+            c.Property(x => x.ContactName).HasConversion(encrypted);
+            c.Property(x => x.ContactPhone).HasConversion(encrypted);
+            c.Property(x => x.ContactEmail).HasConversion(encrypted);
+        });
+
+        modelBuilder.Entity<Supplier>(s =>
+        {
+            s.Property(x => x.ContactName).HasConversion(encrypted);
+            s.Property(x => x.ContactPhone).HasConversion(encrypted);
+        });
+
+        modelBuilder.Entity<Warehouse>(w =>
+        {
+            w.Property(x => x.ContactName).HasConversion(encrypted);
+            w.Property(x => x.ContactPhone).HasConversion(encrypted);
+            w.Property(x => x.ContactEmail).HasConversion(encrypted);
+        });
 
         modelBuilder.Entity<Location>()
             .HasOne(l => l.Warehouse)

@@ -3,6 +3,7 @@ using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 using CargoHub.Api.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.DataProtection;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,12 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+
+var keysPath = builder.Configuration["DataProtection:KeysPath"] ?? "keys";
+
+builder.Services.AddDataProtection()
+    .SetApplicationName("CargoHub")
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
 
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
