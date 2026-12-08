@@ -74,7 +74,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Clients", (string)null);
+                    b.ToTable("Clients");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Inventory", b =>
@@ -112,7 +112,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("LocationId");
 
-                    b.ToTable("Inventories", (string)null);
+                    b.ToTable("Inventories");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Item", b =>
@@ -188,7 +188,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("ItemTypeId");
 
-                    b.ToTable("Items", (string)null);
+                    b.ToTable("Items");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ItemGroup", b =>
@@ -218,7 +218,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ItemGroups", (string)null);
+                    b.ToTable("ItemGroups");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ItemLine", b =>
@@ -244,7 +244,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ItemLines", (string)null);
+                    b.ToTable("ItemLines");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ItemType", b =>
@@ -270,7 +270,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ItemTypes", (string)null);
+                    b.ToTable("ItemTypes");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Location", b =>
@@ -302,7 +302,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("WarehouseId");
 
-                    b.ToTable("Locations", (string)null);
+                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Order", b =>
@@ -359,7 +359,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("WarehouseId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.OrderItem", b =>
@@ -388,7 +388,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
@@ -439,7 +439,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("Shipments", (string)null);
+                    b.ToTable("Shipments");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ShipmentItem", b =>
@@ -461,7 +461,11 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ShipmentItems", (string)null);
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("ShipmentId");
+
+                    b.ToTable("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Supplier", b =>
@@ -520,7 +524,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Suppliers", (string)null);
+                    b.ToTable("Suppliers");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Transfer", b =>
@@ -553,7 +557,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Transfers", (string)null);
+                    b.ToTable("Transfers");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.TransferItem", b =>
@@ -579,7 +583,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasIndex("TransferId");
 
-                    b.ToTable("TransferItems", (string)null);
+                    b.ToTable("TransferItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Warehouse", b =>
@@ -638,7 +642,7 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Warehouses", (string)null);
+                    b.ToTable("Warehouses");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Inventory", b =>
@@ -749,6 +753,25 @@ namespace CargoHub.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CargoHub.Api.Models.ShipmentItem", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Item", "Item")
+                        .WithMany("ShipmentItems")
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Shipment", "Shipment")
+                        .WithMany("ShipmentItems")
+                        .HasForeignKey("ShipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Shipment");
+                });
+
             modelBuilder.Entity("CargoHub.Api.Models.TransferItem", b =>
                 {
                     b.HasOne("CargoHub.Api.Models.Item", null)
@@ -767,6 +790,8 @@ namespace CargoHub.Api.Migrations
             modelBuilder.Entity("CargoHub.Api.Models.Item", b =>
                 {
                     b.Navigation("Inventories");
+
+                    b.Navigation("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ItemGroup", b =>
@@ -782,6 +807,11 @@ namespace CargoHub.Api.Migrations
             modelBuilder.Entity("CargoHub.Api.Models.ItemType", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
+                {
+                    b.Navigation("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Warehouse", b =>

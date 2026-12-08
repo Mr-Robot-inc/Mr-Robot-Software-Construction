@@ -1,0 +1,224 @@
+@baseUrl = http://localhost:8080
+
+@itemGroupId = 1
+@itemLineId = 1
+@itemTypeId = 1
+
+################################################
+# ITEM GROUPS
+################################################
+
+### Get all item groups
+GET {{baseUrl}}/api/itemgroups
+Accept: application/json
+
+###
+
+### Get item group by ID
+GET {{baseUrl}}/api/itemgroups/{{itemGroupId}}
+Accept: application/json
+
+###
+
+### Create item group
+POST {{baseUrl}}/api/itemgroups
+Content-Type: application/json
+
+{
+  "name": "Electronics",
+  "description": "Electronic products",
+  "itemGroupcol": "Electronics"
+}
+
+###
+
+### Update item group
+PUT {{baseUrl}}/api/itemgroups/{{itemGroupId}}
+Content-Type: application/json
+
+{
+  "name": "Updated Electronics",
+  "description": "Updated electronic products",
+  "itemGroupcol": "Updated Electronics"
+}
+
+###
+
+### Delete item group
+DELETE {{baseUrl}}/api/itemgroups/{{itemGroupId}}
+
+################################################
+# ITEM LINES
+################################################
+
+### Get all item lines
+GET {{baseUrl}}/api/itemlines
+Accept: application/json
+
+###
+
+### Get item line by ID
+GET {{baseUrl}}/api/itemlines/{{itemLineId}}
+Accept: application/json
+
+###
+
+### Create item line
+POST {{baseUrl}}/api/itemlines
+Content-Type: application/json
+
+{
+  "name": "Mobile Devices",
+  "description": "Mobile phones and accessories"
+}
+
+###
+
+### Update item line
+PUT {{baseUrl}}/api/itemlines/{{itemLineId}}
+Content-Type: application/json
+
+{
+  "name": "Updated Mobile Devices",
+  "description": "Updated mobile phones and accessories"
+}
+
+###
+
+### Delete item line
+DELETE {{baseUrl}}/api/itemlines/{{itemLineId}}
+
+################################################
+# ITEM TYPES
+################################################
+
+### Get all item types
+GET {{baseUrl}}/api/itemtypes
+Accept: application/json
+
+###
+
+### Get item type by ID
+GET {{baseUrl}}/api/itemtypes/{{itemTypeId}}
+Accept: application/json
+
+###
+
+### Create item type
+POST {{baseUrl}}/api/itemtypes
+Content-Type: application/json
+
+{
+  "name": "Phone",
+  "description": "Mobile phone"
+}
+
+###
+
+### Update item type
+PUT {{baseUrl}}/api/itemtypes/{{itemTypeId}}
+Content-Type: application/json
+
+{
+  "name": "Smartphone",
+  "description": "Updated mobile phone type"
+}
+
+###
+
+### Delete item type
+DELETE {{baseUrl}}/api/itemtypes/{{itemTypeId}}
+
+
+################################################
+# ITEMS
+################################################
+
+
+### Get all items
+GET {{baseUrl}}/api/items
+Accept: application/json
+
+###
+
+### Get item by ID
+GET {{baseUrl}}/api/items/1
+Accept: application/json
+
+###
+
+### Get items by ItemLine ID
+GET {{baseUrl}}/api/items/itemline/1
+Accept: application/json
+
+###
+
+### Get items by ItemGroup ID
+GET {{baseUrl}}/api/items/itemgroup/1
+Accept: application/json
+
+###
+
+### Get items by ItemType ID
+GET {{baseUrl}}/api/items/itemtype/1
+Accept: application/json
+
+###
+
+### Get items by Supplier ID
+GET {{baseUrl}}/api/items/supplier/1
+Accept: application/json
+
+###
+
+### Create item
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+  "code": "ITEM-001",
+  "description": "Test item",
+  "barCode": "8712345678901",
+  "modeNumber": "MODEL-001",
+  "commodityCode": "123456",
+  "unitWeight": 1.5,
+  "itemLineId": 1,
+  "itemGroupId": 1,
+  "itemTypeId": 1,
+  "minPurchaseQty": 1,
+  "caseSize": 10,
+  "packagingType": "Box",
+  "orderMultiple": 1,
+  "supplierId": 1,
+  "supplierSku": "SUP-ITEM-001"
+}
+
+###
+
+### Update item
+PUT {{baseUrl}}/api/items/{{itemId}}
+Content-Type: application/json
+
+{
+  "code": "ITEM-001-UPDATED",
+  "description": "Updated test item",
+  "barCode": "8712345678902",
+  "modeNumber": "MODEL-UPDATED",
+  "commodityCode": "654321",
+  "unitWeight": 2.0,
+  "itemLineId": 1,
+  "itemGroupId": 1,
+  "itemTypeId": 1,
+  "minPurchaseQty": 2,
+  "caseSize": 20,
+  "packagingType": "Pallet",
+  "orderMultiple": 2,
+  "supplierId": 1,
+  "supplierSku": "SUP-ITEM-UPDATED"
+}
+
+###
+
+### Delete item
+DELETE {{baseUrl}}/api/items/{{itemId}}
+Accept: application/json

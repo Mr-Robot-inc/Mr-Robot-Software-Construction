@@ -10,4 +10,6 @@ public class Shipment : BaseEntity
     public string CarrierName { get; set; } = string.Empty;
     public string ShippingMethod { get; set; } = string.Empty;
     public string PaymentType { get; set; } = string.Empty;
+
+    public List<ShipmentItem> ShipmentItems { get; set; } = new();
 }

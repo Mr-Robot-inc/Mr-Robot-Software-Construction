@@ -26,7 +26,8 @@ Content-Type: application/json
     "shippingNotes": "Idk",
     "warehouseId": 1,
     "shipToClientId": 1,
-    "billToClientId": 1
+    "billToClientId": 1,
+    "items": []
 }
 
 ### Update een order

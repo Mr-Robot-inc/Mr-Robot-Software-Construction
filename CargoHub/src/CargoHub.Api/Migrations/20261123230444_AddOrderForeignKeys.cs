@@ -11,20 +11,7 @@ namespace CargoHub.Api.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateTable(
-                name: "ShipmentItems",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    ShipmentId = table.Column<int>(type: "integer", nullable: false),
-                    ItemId = table.Column<int>(type: "integer", nullable: false),
-                    Amount = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ShipmentItems", x => x.Id);
-                });
+           
 
             migrationBuilder.CreateIndex(
                 name: "IX_Orders_BillToClientId",
@@ -132,8 +119,7 @@ namespace CargoHub.Api.Migrations
                 name: "FK_Orders_Warehouses_WarehouseId",
                 table: "Orders");
 
-            migrationBuilder.DropTable(
-                name: "ShipmentItems");
+           
 
             migrationBuilder.DropIndex(
                 name: "IX_Orders_BillToClientId",

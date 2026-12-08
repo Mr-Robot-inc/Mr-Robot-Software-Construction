@@ -1,0 +1,106 @@
+
+@baseUrl = http://localhost:8080
+
+### Alles ophalen
+GET {{baseUrl}}/api/shipments
+
+### Eén shipment ophalen
+GET {{baseUrl}}/api/shipments/1
+
+### Shipment aanmaken
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-001",
+  "orderId": 1,
+  "shipmentDate": "2026-12-05T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Pending",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Shipment updaten
+PUT {{baseUrl}}/api/shipments/1
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-001",
+  "orderId": 1,
+  "shipmentDate": "2026-12-06T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Shipped",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Bestaat niet -> verwacht 404
+GET {{baseUrl}}/api/shipments/999
+
+### Bestaat niet -> verwacht 404
+PUT {{baseUrl}}/api/shipments/999
+Content-Type: application/json
+
+{
+  "reference": "SHP-2026-999",
+  "orderId": 1,
+  "shipmentDate": "2026-12-06T10:00:00Z",
+  "shipmentType": "Outbound",
+  "shipmentStatus": "Pending",
+  "carrierName": "DHL",
+  "shippingMethod": "Express",
+  "paymentType": "Prepaid"
+}
+
+### Shipment verwijderen
+DELETE {{baseUrl}}/api/shipments/1
+
+
+################################################
+# SHIPMENT ITEMS
+################################################
+@shipmentItemId = 1
+
+### Get all shipment items
+GET {{baseUrl}}/api/ShipmentItem
+Accept: application/json
+
+###
+
+### Get shipment item by ID
+GET {{baseUrl}}/api/ShipmentItem/2
+Accept: application/json
+
+###
+
+### Create shipment item
+POST {{baseUrl}}/api/ShipmentItem
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 10
+}
+
+###
+
+### Update shipment item
+PUT {{baseUrl}}/api/ShipmentItem/{{shipmentItemId}}
+Content-Type: application/json
+
+{
+  "shipmentId": 1,
+  "itemId": 1,
+  "amount": 20
+}
+
+###
+
+### Delete shipment item
+DELETE {{baseUrl}}/api/ShipmentItem/{{shipmentItemId}}
+Accept: application/json
+

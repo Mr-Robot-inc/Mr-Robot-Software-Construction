@@ -1,7 +1,9 @@
+
 using CargoHub.Api.Dtos;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 using CargoHub.Api.Services;
+using System.Linq.Expressions;
 
 namespace CargoHub.Tests.Services;
 
@@ -10,6 +12,7 @@ public class TransferServiceTests
     private readonly TestTransferRepository _repository;
     private readonly TestTransferItemRepository _itemRepository;
     private readonly TransferService _service;
+
     public TransferServiceTests()
     {
         _repository = new TestTransferRepository();
@@ -24,6 +27,7 @@ public class TransferServiceTests
         _repository.Add(CreateTransfer(2));
 
         var result = await _service.GetAllAsync();
+
         Assert.Equal(2, result.Count);
     }
 
@@ -33,6 +37,7 @@ public class TransferServiceTests
         _repository.Add(CreateTransfer(1));
 
         var result = await _service.GetByIdAsync(1);
+
         Assert.NotNull(result);
         Assert.Equal(1, result.Id);
         Assert.Equal("Idk", result.Reference);
@@ -42,6 +47,7 @@ public class TransferServiceTests
     public async Task GetByIdAsync_ReturnsNull_WhenTransferDoesNotExist()
     {
         var result = await _service.GetByIdAsync(1);
+
         Assert.Null(result);
     }
 
@@ -52,6 +58,7 @@ public class TransferServiceTests
         _itemRepository.Add(transferItem);
 
         var result = await _service.GetItemsInTransferAsync(1);
+
         Assert.Single(result);
         Assert.Equal(1, result[0].Id);
         Assert.Equal(1, result[0].TransferId);
@@ -63,6 +70,7 @@ public class TransferServiceTests
     public async Task GetItemsInTransferAsync_ReturnsEmptyList_WhenNoItemsExist()
     {
         var result = await _service.GetItemsInTransferAsync(1);
+
         Assert.Empty(result);
     }
 
@@ -176,21 +184,40 @@ public class TransferServiceTests
     private class TestTransferRepository : IRepository<Transfer>
     {
         public List<Transfer> Transfers { get; } = new();
+
         public int SaveChangesCount { get; private set; }
-        public Task<List<Transfer>> GetAllAsync() => Task.FromResult(Transfers.ToList());
-        public Task<Transfer?> GetByIdAsync(int id) => Task.FromResult(Transfers.FirstOrDefault(t => t.Id == id));
+
+        public Task<List<Transfer>> GetAllAsync()
+            => Task.FromResult(Transfers.ToList());
+
+        public Task<Transfer?> GetByIdAsync(int id)
+            => Task.FromResult(
+                Transfers.FirstOrDefault(t => t.Id == id));
+
+        public Task<List<Transfer>> GetAllWithIncludesAsync(
+            params Expression<Func<Transfer, object>>[] includes)
+            => Task.FromResult(Transfers.ToList());
+
+        public Task<Transfer?> GetByIdWithIncludesAsync(
+            int id,
+            params Expression<Func<Transfer, object>>[] includes)
+            => Task.FromResult(
+                Transfers.FirstOrDefault(t => t.Id == id));
+
         public void Add(Transfer transfer)
         {
             if (transfer.Id == 0)
             {
-                transfer.Id = Transfers.Count == 0 ? 1 : Transfers.Max(t => t.Id) + 1;
+                transfer.Id = Transfers.Count == 0
+                    ? 1
+                    : Transfers.Max(t => t.Id) + 1;
             }
+
             Transfers.Add(transfer);
         }
 
         public void Update(Transfer transfer)
         {
-
         }
 
         public void Delete(Transfer transfer)
@@ -208,21 +235,40 @@ public class TransferServiceTests
     private class TestTransferItemRepository : IRepository<TransferItem>
     {
         private List<TransferItem> TransferItems { get; } = new();
+
         public int SaveChangesCount { get; private set; }
-        public Task<List<TransferItem>> GetAllAsync() => Task.FromResult(TransferItems.ToList());
-        public Task<TransferItem?> GetByIdAsync(int id) => Task.FromResult(TransferItems.FirstOrDefault(t => t.Id == id));
+
+        public Task<List<TransferItem>> GetAllAsync()
+            => Task.FromResult(TransferItems.ToList());
+
+        public Task<TransferItem?> GetByIdAsync(int id)
+            => Task.FromResult(
+                TransferItems.FirstOrDefault(t => t.Id == id));
+
+        public Task<List<TransferItem>> GetAllWithIncludesAsync(
+            params Expression<Func<TransferItem, object>>[] includes)
+            => Task.FromResult(TransferItems.ToList());
+
+        public Task<TransferItem?> GetByIdWithIncludesAsync(
+            int id,
+            params Expression<Func<TransferItem, object>>[] includes)
+            => Task.FromResult(
+                TransferItems.FirstOrDefault(t => t.Id == id));
+
         public void Add(TransferItem transferItem)
         {
             if (transferItem.Id == 0)
             {
-                transferItem.Id = TransferItems.Count == 0 ? 1 : TransferItems.Max(t => t.Id) + 1;
+                transferItem.Id = TransferItems.Count == 0
+                    ? 1
+                    : TransferItems.Max(t => t.Id) + 1;
             }
+
             TransferItems.Add(transferItem);
         }
 
         public void Update(TransferItem transferItem)
         {
-
         }
 
         public void Delete(TransferItem transferItem)

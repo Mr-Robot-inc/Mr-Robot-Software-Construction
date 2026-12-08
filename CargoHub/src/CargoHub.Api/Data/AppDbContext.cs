@@ -141,8 +141,20 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(ti => ti.ItemId)
             .OnDelete(DeleteBehavior.Restrict);
+        //shipment item relationships
+        modelBuilder.Entity<ShipmentItem>()
+            .HasOne(si => si.Shipment)
+            .WithMany(s => s.ShipmentItems)
+            .HasForeignKey(si => si.ShipmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<ShipmentItem>()
+            .HasOne(si => si.Item)
+            .WithMany(i => i.ShipmentItems)
+            .HasForeignKey(si => si.ItemId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
-    
+
     public DbSet<Item> Items => Set<Item>();
     public DbSet<Inventory> Inventories => Set<Inventory>();
     public DbSet<Shipment> Shipments => Set<Shipment>();
