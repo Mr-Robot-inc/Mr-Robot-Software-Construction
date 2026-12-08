@@ -12,15 +12,15 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CargoHub.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261120110141_AddBaseEntity")]
-    partial class AddBaseEntity
+    [Migration("20261208082543_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -354,6 +354,14 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BillToClientId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ShipToClientId");
+
+                    b.HasIndex("WarehouseId");
+
                     b.ToTable("Orders");
                 });
 
@@ -378,6 +386,10 @@ namespace CargoHub.Api.Migrations
                         .HasColumnType("numeric");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("OrderId");
 
                     b.ToTable("OrderItems");
                 });
@@ -428,7 +440,35 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("OrderId");
+
                     b.ToTable("Shipments");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.ShipmentItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShipmentId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("ShipmentId");
+
+                    b.ToTable("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Supplier", b =>
@@ -541,6 +581,10 @@ namespace CargoHub.Api.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("TransferId");
 
                     b.ToTable("TransferItems");
                 });
@@ -661,9 +705,96 @@ namespace CargoHub.Api.Migrations
                     b.Navigation("Warehouse");
                 });
 
+            modelBuilder.Entity("CargoHub.Api.Models.Order", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Client", null)
+                        .WithMany()
+                        .HasForeignKey("BillToClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ShipToClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Warehouse", null)
+                        .WithMany()
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.OrderItem", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Item", null)
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.ShipmentItem", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Item", "Item")
+                        .WithMany("ShipmentItems")
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Shipment", "Shipment")
+                        .WithMany("ShipmentItems")
+                        .HasForeignKey("ShipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Shipment");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.TransferItem", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Item", null)
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Transfer", null)
+                        .WithMany()
+                        .HasForeignKey("TransferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CargoHub.Api.Models.Item", b =>
                 {
                     b.Navigation("Inventories");
+
+                    b.Navigation("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.ItemGroup", b =>
@@ -679,6 +810,11 @@ namespace CargoHub.Api.Migrations
             modelBuilder.Entity("CargoHub.Api.Models.ItemType", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
+                {
+                    b.Navigation("ShipmentItems");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Warehouse", b =>
