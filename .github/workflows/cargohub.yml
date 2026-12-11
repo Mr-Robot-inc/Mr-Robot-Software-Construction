@@ -62,6 +62,8 @@ jobs:
       - name: Start containers
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          JWT_KEY: ${{ secrets.JWT_KEY }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: docker compose up --build -d
 
       - name: Status

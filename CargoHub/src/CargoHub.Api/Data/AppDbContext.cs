@@ -32,6 +32,8 @@ public class AppDbContext : DbContext
 
         var encrypted = new EncryptedStringConverter(_protector);
 
+        modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
+
         modelBuilder.Entity<Client>(c =>
         {
             c.Property(x => x.ContactName).HasConversion(encrypted);
@@ -170,4 +172,5 @@ public class AppDbContext : DbContext
     public DbSet<ItemLine> ItemLines => Set<ItemLine>();
     public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
     public DbSet<ShipmentItem> ShipmentItems => Set<ShipmentItem>();
+    public DbSet<User> Users => Set<User>();
 }

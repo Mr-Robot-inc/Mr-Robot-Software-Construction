@@ -15,7 +15,7 @@ public class InventoriesApiTests : IClassFixture<CargohubApiFactory>
     public InventoriesApiTests(CargohubApiFactory factory)
     {
         _factory = factory;
-        _client = factory.CreateClient();
+        _client = factory.CreateAuthenticatedClient();
     }
 
     private async Task<(int itemId, int locationId)> SeedItemAndLocationAsync()

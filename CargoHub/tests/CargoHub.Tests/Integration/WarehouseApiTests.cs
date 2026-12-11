@@ -10,7 +10,7 @@ public class WarehousesApiTests : IClassFixture<CargohubApiFactory>
 
     public WarehousesApiTests(CargohubApiFactory factory)
     {
-        _client = factory.CreateClient();
+        _client = factory.CreateAuthenticatedClient();
     }
 
     [Fact]

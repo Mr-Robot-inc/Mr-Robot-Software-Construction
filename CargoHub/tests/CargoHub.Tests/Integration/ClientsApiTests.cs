@@ -14,7 +14,7 @@ public class ClientsApiTests : IClassFixture<CargohubApiFactory>
     public ClientsApiTests(CargohubApiFactory factory)
     {
         _factory = factory;
-        _client = factory.CreateClient();
+        _client = factory.CreateAuthenticatedClient();
     }
 
     private static CreateClientDto ValidClient()

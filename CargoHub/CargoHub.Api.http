@@ -7,6 +7,15 @@ GET {{baseUrl}}/api/warehouses
 ### Eén ophalen
 GET {{baseUrl}}/api/warehouses/1
 
+### Inloggen
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admi",
+  "password": "Admin12"
+}
+
 ### Aanmaken
 POST {{baseUrl}}/api/warehouses
 Content-Type: application/json
