@@ -11,7 +11,7 @@ public class SuppliersApiTests : IClassFixture<CargohubApiFactory>
 
     public SuppliersApiTests(CargohubApiFactory factory)
     {
-        _client = factory.CreateClient();
+        _client = factory.CreateAuthenticatedClient();
     }
 
     [Fact]
