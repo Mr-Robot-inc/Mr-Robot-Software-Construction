@@ -16,6 +16,8 @@ services:
     ports:
       - "8080:8080"
     environment:
+      Jwt__Key: ${JWT_KEY}
+      Seed__AdminPassword: ${ADMIN_PASSWORD}
       ConnectionStrings__Default: "Host=db;Port=5432;Database=cargohub;Username=postgres;Password=${DB_PASSWORD}"
       DataProtection__KeysPath: "/keys"
     volumes:
