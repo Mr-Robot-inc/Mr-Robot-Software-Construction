@@ -29,7 +29,7 @@ public class TokenService : ITokenService
         {
             new("sub", user.Id.ToString()),
             new("unique_name", user.Username),
-            new("role", user.Role)
+            new("role", user.Role.Name)
         };
 
         var credentials = new SigningCredentials(

@@ -78,16 +78,19 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+    RoleSeeder.Seed(db);
 
     if (!db.Users.Any())
     {
         var password = app.Configuration["Seed:AdminPassword"]
             ?? throw new InvalidOperationException("Missing Seed:AdminPassword");
+
+        var adminRole = db.Roles.Single(r => r.Name == RoleSeeder.AdminRole);
         db.Users.Add(new User
         {
             Username = "admin",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
-            Role = "admin"
+            RoleId = adminRole.Id
         });
         db.SaveChanges();
     }
