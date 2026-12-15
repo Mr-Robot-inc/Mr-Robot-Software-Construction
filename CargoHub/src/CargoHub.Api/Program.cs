@@ -9,11 +9,15 @@ using System.Text;
 using Microsoft.IdentityModel.Tokens;
 using CargoHub.Api;
 using CargoHub.Api.Models;
+using CargoHub.Api.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<PermissionFilter>();
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
