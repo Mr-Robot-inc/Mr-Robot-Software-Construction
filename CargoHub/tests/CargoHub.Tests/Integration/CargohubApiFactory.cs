@@ -41,7 +41,7 @@ public class CargohubApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
         using var scope = Services.CreateScope();
         var tokens = scope.ServiceProvider.GetRequiredService<ITokenService>();
-        var token = tokens.CreateToken(new User { Id = 1, Username = "test-" + role, Role = role });
+        var token = tokens.CreateToken(new User { Id = 1, Username = "test-" + role, Role = new Role { Name = role } });
 
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return client;

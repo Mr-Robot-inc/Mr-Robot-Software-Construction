@@ -391,6 +391,53 @@ namespace CargoHub.Api.Migrations
                     b.ToTable("OrderItems");
                 });
 
+            modelBuilder.Entity("CargoHub.Api.Models.Permission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Resource")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId", "Resource", "Method")
+                        .IsUnique();
+
+                    b.ToTable("Permissions");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Role", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Roles");
+                });
+
             modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
                 {
                     b.Property<int>("Id")
@@ -598,15 +645,16 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("RoleId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
 
                     b.HasIndex("Username")
                         .IsUnique();
@@ -772,6 +820,17 @@ namespace CargoHub.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CargoHub.Api.Models.Permission", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Role", "Role")
+                        .WithMany("Permissions")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>
                 {
                     b.HasOne("CargoHub.Api.Models.Order", null)
@@ -815,6 +874,17 @@ namespace CargoHub.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CargoHub.Api.Models.User", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("CargoHub.Api.Models.Item", b =>
                 {
                     b.Navigation("Inventories");
@@ -835,6 +905,11 @@ namespace CargoHub.Api.Migrations
             modelBuilder.Entity("CargoHub.Api.Models.ItemType", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Role", b =>
+                {
+                    b.Navigation("Permissions");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Shipment", b =>

@@ -155,6 +155,22 @@ public class AppDbContext : DbContext
             .WithMany(i => i.ShipmentItems)
             .HasForeignKey(si => si.ItemId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        modelBuilder.Entity<Role>().HasIndex(r => r.Name).IsUnique();
+
+        modelBuilder.Entity<Permission>()
+            .HasIndex(p => new { p.RoleId, p.Resource, p.Method })
+            .IsUnique();
+
+        modelBuilder.Entity<User>()
+            .Navigation(u => u.Role)
+            .AutoInclude();
+
+        modelBuilder.Entity<User>()
+            .HasOne(u => u.Role)
+            .WithMany()
+            .HasForeignKey(u => u.RoleId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
     public DbSet<Item> Items => Set<Item>();
@@ -173,4 +189,6 @@ public class AppDbContext : DbContext
     public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
     public DbSet<ShipmentItem> ShipmentItems => Set<ShipmentItem>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<Role> Roles => Set<Role>();
+    public DbSet<Permission> Permissions => Set<Permission>();
 }

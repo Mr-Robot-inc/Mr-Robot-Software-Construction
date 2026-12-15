@@ -19,14 +19,19 @@ public class AuthService : IAuthService
 
     public async Task RegisterAsync(RegisterUserDto dto)
     {
+        
         var existing = await _users.GetByUsernameAsync(dto.Username);
         if (existing is not null)
             throw new ConflictException("That username is taken.");
+        
+        var role = await _users.GetRoleByNameAsync(dto.Role)
+            ?? throw new BadRequestException($"Unknown role '{dto.Role}'.");
 
         var user = new User
         {
             Username = dto.Username,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password)
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+            RoleId = role.Id
         };
         _users.Add(user);
         await _users.SaveChangesAsync();
@@ -41,7 +46,7 @@ public class AuthService : IAuthService
         return new AuthResponseDto
         {
             Token = _tokens.CreateToken(user),
-            User = new UserDto { Id = user.Id, Username = user.Username, Role = user.Role }
+            User = new UserDto { Id = user.Id, Username = user.Username, Role = user.Role.Name }
         };
     }
 }

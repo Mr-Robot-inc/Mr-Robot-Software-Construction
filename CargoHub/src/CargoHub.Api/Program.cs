@@ -9,11 +9,15 @@ using System.Text;
 using Microsoft.IdentityModel.Tokens;
 using CargoHub.Api;
 using CargoHub.Api.Models;
+using CargoHub.Api.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<PermissionFilter>();
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -52,6 +56,9 @@ var jwtIssuer = builder.Configuration["Jwt:Issuer"];
 var jwtAudience = builder.Configuration["Jwt:Audience"]; 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -59,9 +66,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidAudience = jwtAudience,
             RoleClaimType = "role",
+            NameClaimType = "unique_name",
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
-        });
+        }; 
+    });
+
 builder.Services.AddAuthorization(options =>
 {
     options.FallbackPolicy = new AuthorizationPolicyBuilder()
@@ -78,16 +88,19 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+    RoleSeeder.Seed(db);
 
     if (!db.Users.Any())
     {
         var password = app.Configuration["Seed:AdminPassword"]
             ?? throw new InvalidOperationException("Missing Seed:AdminPassword");
+
+        var adminRole = db.Roles.Single(r => r.Name == RoleSeeder.AdminRole);
         db.Users.Add(new User
         {
             Username = "admin",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
-            Role = "admin"
+            RoleId = adminRole.Id
         });
         db.SaveChanges();
     }

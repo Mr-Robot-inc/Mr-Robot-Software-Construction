@@ -11,6 +11,9 @@ public record RegisterUserDto
     [Required]
     [StringLength(100, MinimumLength = 8)]
     public string Password { get; init; } = string.Empty;
+    
+    [Required]
+    public string Role { get; init; } = string.Empty;
 }
 
 public record LoginUserDto

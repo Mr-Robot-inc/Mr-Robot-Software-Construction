@@ -61,7 +61,7 @@ public class AuthApiTests : IClassFixture<CargohubApiFactory>
     [Fact]
     public async Task Register_AsMember_Returns403()
     {
-        var client = _factory.CreateAuthenticatedClient("member");
+        var client = _factory.CreateAuthenticatedClient("analytics");
 
         var response = await client.PostAsJsonAsync("/api/auth/register",
             new RegisterUserDto { Username = "newperson", Password = "longenough1" });
